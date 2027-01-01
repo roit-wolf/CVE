@@ -7,7 +7,7 @@
 | CVE | 厂商 / 产品 | 漏洞类型 | 受影响版本 | 披露日期 | 报告 |
 |---|---|---|---|---|---|
 | [CVE-2026-133680](https://www.cve.org/CVERecord?id=CVE-2026-133680) | D-Link DCS-935L | OS 命令注入（CWE-78） | 1.10.01 | 2026-11-20 | [中文](CVE-2026-133680/reports/CVE-2026-133680_report.zh-CN.md) / [English](CVE-2026-133680/reports/CVE-2026-133680_report.en.md) |
-| [CVE-2026-162177](CVE-2026-162177/) | Mercury MNVR816 | 栈缓冲区溢出（CWE-121）；同一字段另有命令注入（CWE-78） | 固件 `V3.0_1.0.6_Build_260901_Rel.32537n` | 待披露 | [中文](CVE-2026-162177/reports/CVE-2026-162177_report.zh-CN.md) / [English](CVE-2026-162177/reports/CVE-2026-162177_report.en.md) |
+| [CVE-2026-162177](https://www.cve.org/CVERecord?id=CVE-2026-162177) | Mercury MNVR816 | 栈缓冲区溢出（CWE-121）；同一字段另有命令注入（CWE-78） | 固件 `V3.0_1.0.6_Build_260901_Rel.32537n` | 2026-12-30 | [中文](CVE-2026-162177/reports/CVE-2026-162177_report.zh-CN.md) / [English](CVE-2026-162177/reports/CVE-2026-162177_report.en.md) |
 
 ## CVE-2026-133680
 
@@ -26,9 +26,10 @@ D-Link DCS-935L 1.10.01 的 `setconf.cgi` 中，`loginRouter` 未安全处理 PO
 
 水星网络 MNVR816 网络硬盘录像机的 `usr/bin/dsd` 在 `set_timezone` 动作中用 `sscanf("GMT%c%s:%s")` 解析请求字段 `timezone`，两个 `%s` 均无宽度限制；写入 2 字节栈变量 `v12` 连续向高地址延伸，超过 304 字节即覆盖保存的 LR。持任一已登录账号的 `stok` 即可在设备上以 root 执行任意代码。
 
-- **状态**：已分配 CVE-2026-162177。
+- **状态**：已公开（2026-12-30）。
+- **官方记录**：[CVE](https://www.cve.org/CVERecord?id=CVE-2026-162177) · [VulDB VDB-467251](https://vuldb.com/vuln/467251)
 - **报告**：[中文](CVE-2026-162177/reports/CVE-2026-162177_report.zh-CN.md) · [English](CVE-2026-162177/reports/CVE-2026-162177_report.en.md)
-- **CVSS 3.1**：`AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H` = **8.8**（评分依据见报告 §9）。若厂商确认存在免登录取得 `stok` 的路径，PR 可降为 N，向量为 9.8。
+- **官方评分**：CVSS 3.1 **9.9 / Critical**（VulDB CNA）。研究报告中的 8.8 是提交时的估算值，以官方记录为准。
 - **PoC 与脚本**：[poc_tz.py](CVE-2026-162177/poc/poc_tz.py)（网络侧 PoC，`--mode cmd|rop|crash`）· [exploit_overflow.py](CVE-2026-162177/poc/exploit_overflow.py)（载荷与 ROP 构造）· [qemu_client_tz.py](CVE-2026-162177/poc/qemu_client_tz.py)（QEMU 内直发请求）· [qemu_launch.sh](CVE-2026-162177/poc/qemu_launch.sh)（本地仿真启动）· [reverify.py](CVE-2026-162177/poc/reverify.py)（三项断言复跑）
 - **验证记录**：[reverify_2026-12-06.txt](CVE-2026-162177/analysis/reverify_2026-12-06.txt) · [static_verify_2026-12-06.txt](CVE-2026-162177/analysis/static_verify_2026-12-06.txt)
 
@@ -45,7 +46,7 @@ CVE-<年份>-<编号>/
 └── analysis/      # 目标二进制与逆向工程数据库
 ```
 
-新增条目时按同一结构归档，并更新上方索引。尚待 CNA 分配编号的条目先用内部代号占位（如 `CVE-2026-162177/`），分配后更名。仓库不收录完整固件；`analysis/` 中保存的是报告涉及的 CGI 文件及 IDA 数据库，或验证与静态复核日志。
+新增条目时按同一结构归档，并更新上方索引。尚待 CNA 分配编号的条目先用内部代号占位（如 `CVE-A/`），分配后更名。仓库不收录完整固件；`analysis/` 中保存的是报告涉及的 CGI 文件及 IDA 数据库，或验证与静态复核日志。
 
 ## 使用说明
 
